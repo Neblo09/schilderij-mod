@@ -366,6 +366,7 @@ final class Basis {
         }
         k.kist(2, y, z0 + 1, "east", "raw_iron 17", "coal 33", "cobbled_deepslate 40", "iron_pickaxe:210", "bread 3", "torch 9", "paper 1 'er hangt iets achterin'");
         k.b(4, y, z0 + 1, "furnace[facing=west]").b(4, y, z0 + 2, "crafting_table");
+        k.b(3, y + 2, z0 + lang - 4, "lantern[hanging=true]");
         plek("dichtbij", k, 3, y + 1, z0 + lang, Direction.NORTH);
     }
 

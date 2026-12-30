@@ -80,6 +80,11 @@ final class Proef {
         ga(b == null ? at : Vec3.atBottomCenterOf(b), k.midden());
     }
 
+    private static void bijThuis() {
+        Verhaal.Plek k = Verhaal.PLEKKEN.get("thuis");
+        ga(Vec3.atBottomCenterOf(k.pos().relative(k.kijkt(), 4)).add(0.6, -1.4, 0), k.midden());
+    }
+
     private static void bouw() {
         doe(() -> {
             log("fase " + Verhaal.fase + " spawn " + Verhaal.spawn + " gebouwen " + Verhaal.GEBOUWEN.size() + " plekken " + Verhaal.PLEKKEN.size());
@@ -119,7 +124,7 @@ final class Proef {
         doe(() -> { lucht(7, 5, 1); ga(p.position(), Verhaal.PLEKKEN.get("bramdeur").midden()); });
         pauze(20);
         foto("04_huis_bram");
-        doe(() -> { p.getAbilities().flying = false; p.onUpdateAbilities(); voor("thuis", 3); });
+        doe(() -> { p.getAbilities().flying = false; p.onUpdateAbilities(); bijThuis(); });
         foto("05_binnen");
         doe(() -> { Vec3 q = p.position(); ga(q, q.add(-4, 1.6, -1)); });
         foto("06_binnen_links");
@@ -127,7 +132,7 @@ final class Proef {
         pauze(5);
         doe(() -> { Verhaal.Plek k = Verhaal.PLEKKEN.get("bramdeur"); ga(Vec3.atBottomCenterOf(k.pos().relative(k.kijkt(), 7)), k.midden()); });
         wacht("schilderij leeg", 400, () -> Verhaal.fase == Verhaal.LEEG);
-        doe(() -> voor("thuis", 3));
+        doe(() -> bijThuis());
         foto("07_leeg");
         doe(() -> met("thuis", 12).hurtServer(l, l.damageSources().playerAttack(p), 1));
         wacht("weggehaald", 60, () -> Verhaal.fase == Verhaal.WEGGEHAALD);
@@ -202,11 +207,13 @@ final class Proef {
         foto("23_doolhof");
         doe(() -> ga(new Vec3(-2, 65, -17), new Vec3(-6, 70, -40)));
         foto("24_schets");
-        doe(() -> ga(new Vec3(0.5, 65, 0.5), new Vec3(0.5, 66, -20)));
+        doe(() -> ga(new Vec3(0.5, 65, 1.5), new Vec3(0.5, 66, 20)));
         for (String n : Doek.NAMEN) {
             doe(() -> log("doek " + n + "=" + Doek.doe(n, p.level(), p)));
             pauze(14);
-            if (Set.of("verte", "rennen", "oog", "druipen").contains(n)) foto("25_" + n);
+            if (n.equals("oog")) doe(() -> ga(new Vec3(-10, 65, -14), new Vec3(-17, 85, -20)));
+            if (Set.of("verte", "rennen", "oog", "druipen", "mensen").contains(n)) foto("25_" + n);
+            if (n.equals("oog")) doe(() -> ga(new Vec3(0.5, 65, 1.5), new Vec3(0.5, 66, 20)));
         }
         doe(() -> Verhaal.t = 2795);
         pauze(160);
