@@ -1,0 +1,18 @@
+{
+ "type": "schilderij2:gang",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "schilderij2:gang",
+   "features": false,
+   "lakes": false,
+   "layers": [
+    {
+     "block": "minecraft:air",
+     "height": 1
+    }
+   ],
+   "structure_overrides": []
+  }
+ }
+}

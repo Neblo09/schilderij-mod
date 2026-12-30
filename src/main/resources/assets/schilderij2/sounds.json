@@ -1,0 +1,135 @@
+{
+ "gekras": {
+  "sounds": [
+   {
+    "name": "schilderij2:gekras",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.gekras"
+ },
+ "bons": {
+  "sounds": [
+   {
+    "name": "schilderij2:bons",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.bons"
+ },
+ "rennen": {
+  "sounds": [
+   {
+    "name": "schilderij2:rennen",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.rennen"
+ },
+ "adem": {
+  "sounds": [
+   {
+    "name": "schilderij2:adem",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.adem"
+ },
+ "gil": {
+  "sounds": [
+   {
+    "name": "schilderij2:gil",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.gil"
+ },
+ "viool": {
+  "sounds": [
+   {
+    "name": "schilderij2:viool",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.viool"
+ },
+ "scheur": {
+  "sounds": [
+   {
+    "name": "schilderij2:scheur",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.scheur"
+ },
+ "fluister": {
+  "sounds": [
+   {
+    "name": "schilderij2:fluister",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.fluister"
+ },
+ "slok": {
+  "sounds": [
+   {
+    "name": "schilderij2:slok",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.slok"
+ },
+ "uitgang": {
+  "sounds": [
+   {
+    "name": "schilderij2:uitgang",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.uitgang"
+ },
+ "wereld": {
+  "sounds": [
+   {
+    "name": "schilderij2:wereld",
+    "stream": true
+   }
+  ]
+ },
+ "huilen": {
+  "sounds": [
+   {
+    "name": "schilderij2:huilen",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.huilen"
+ },
+ "vrede": {
+  "sounds": [
+   {
+    "name": "schilderij2:vrede",
+    "stream": true
+   }
+  ]
+ },
+ "doosje": {
+  "sounds": [
+   {
+    "name": "schilderij2:doosje",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.doosje"
+ },
+ "vrij": {
+  "sounds": [
+   {
+    "name": "schilderij2:vrij",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij2.vrij"
+ }
+}

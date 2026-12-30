@@ -1,0 +1,18 @@
+{
+ "type": "schilderij2:cel",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "schilderij2:cel",
+   "features": false,
+   "lakes": false,
+   "layers": [
+    {
+     "block": "minecraft:air",
+     "height": 1
+    }
+   ],
+   "structure_overrides": []
+  }
+ }
+}
