@@ -1,0 +1,18 @@
+{
+ "type": "schilderij:doek",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "schilderij:doek",
+   "features": false,
+   "lakes": false,
+   "layers": [
+    {
+     "block": "minecraft:air",
+     "height": 1
+    }
+   ],
+   "structure_overrides": []
+  }
+ }
+}

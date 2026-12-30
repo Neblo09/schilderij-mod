@@ -1,0 +1,100 @@
+{
+ "gekras": {
+  "sounds": [
+   {
+    "name": "schilderij:gekras",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.gekras"
+ },
+ "bons": {
+  "sounds": [
+   {
+    "name": "schilderij:bons",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.bons"
+ },
+ "rennen": {
+  "sounds": [
+   {
+    "name": "schilderij:rennen",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.rennen"
+ },
+ "adem": {
+  "sounds": [
+   {
+    "name": "schilderij:adem",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.adem"
+ },
+ "gil": {
+  "sounds": [
+   {
+    "name": "schilderij:gil",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.gil"
+ },
+ "viool": {
+  "sounds": [
+   {
+    "name": "schilderij:viool",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.viool"
+ },
+ "scheur": {
+  "sounds": [
+   {
+    "name": "schilderij:scheur",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.scheur"
+ },
+ "fluister": {
+  "sounds": [
+   {
+    "name": "schilderij:fluister",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.fluister"
+ },
+ "slok": {
+  "sounds": [
+   {
+    "name": "schilderij:slok",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.slok"
+ },
+ "uitgang": {
+  "sounds": [
+   {
+    "name": "schilderij:uitgang",
+    "stream": false
+   }
+  ],
+  "subtitle": "sub.schilderij.uitgang"
+ },
+ "wereld": {
+  "sounds": [
+   {
+    "name": "schilderij:wereld",
+    "stream": true
+   }
+  ]
+ }
+}
