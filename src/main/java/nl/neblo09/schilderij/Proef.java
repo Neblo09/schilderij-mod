@@ -227,10 +227,10 @@ final class Proef {
         wacht("pad", 100, () -> Verhaal.fase == Verhaal.PAD);
         pauze(70);
         foto("31_pad");
-        doe(() -> voor("noordeur", 7));
+        doe(() -> voor(Verhaal.doelHuis() == 1 ? "noordeur" : "bramdeur", 7));
         pauze(20);
         foto("32_ander_huis");
-        doe(() -> { Verhaal.Plek k = Verhaal.PLEKKEN.get("noor"); ga(Vec3.atBottomCenterOf(k.pos().relative(k.kijkt(), 6)).add(0, -2, 0), k.midden()); });
+        doe(() -> { Verhaal.Plek k = Verhaal.PLEKKEN.get(Verhaal.doelHuis() == 1 ? "noor" : "thuis"); ga(Vec3.atBottomCenterOf(k.pos().relative(k.kijkt(), 6)).add(0, -2, 0), k.midden()); });
         wacht("sprong", 200, () -> Verhaal.fase == Verhaal.SPRONG);
         foto("33_hij_staat_er");
         wacht("", 300, () -> Verhaal.t > 115);

@@ -519,7 +519,7 @@ final class Verhaal {
         }
     }
 
-    private static int doelHuis() {
+    static int doelHuis() {
         int[] n = GEBOUWEN.get(1);
         return Math.hypot(galerij.x - (n[0] + n[2]) / 2.0, galerij.z - (n[1] + n[3]) / 2.0) > 24 ? 1 : 0;
     }
