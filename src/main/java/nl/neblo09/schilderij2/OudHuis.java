@@ -73,7 +73,7 @@ final class OudHuis {
         // haar bedje
         k.bed(13, 1, 9, "yellow", Direction.NORTH).b(12, 1, 7, "potted_dandelion").b(12, 1, 10, "yellow_carpet").b(11, 1, 10, "yellow_carpet");
         // ladder naar zolder
-        for (int y = 1; y <= 5; y++) k.b(9, y, 10, "ladder[facing=north]");
+        for (int y = 1; y <= 5; y++) k.b(9, y, 8, "ladder[facing=east]");
         // zolder: zijn atelier
         k.b(12, 6, 6, "oak_fence").b(12, 7, 6, "oak_trapdoor[half=bottom]").b(13, 6, 4, "barrel[facing=up]").b(13, 6, 5, "barrel[facing=south]").b(12, 6, 3, "cauldron").b(11, 6, 3, "black_concrete_powder").b(6, 6, 3, "candle[candles=3,lit=true]").b(6, 6, 9, "candle[candles=2,lit=true]").b(3, 6, 4, "candle[candles=4,lit=true]").b(3, 6, 8, "candle[candles=4,lit=true]");
         k.b(12, 6, 9, "cobweb").b(10, 6, 2, "cobweb").b(6, 8, 6, "lantern[hanging=true]").vul(4, 6, 5, 7, 6, 7, "red_carpet|red_carpet|black_carpet");
@@ -87,7 +87,7 @@ final class OudHuis {
             LogUtils.getLogger().error("schilderij2: het schilderij op zolder past niet");
             Proef.fout();
         }
-        Lijst.hang(l, k.pos(10, 2, 10), Direction.NORTH, "tekst_12", "tekst"); // OP ZOLDER, naast de ladder
+        Lijst.hang(l, k.pos(9, 2, 9), Direction.EAST, "tekst_12", "tekst"); // OP ZOLDER, naast de ladder
         int n = behang(l, k);
         LogUtils.getLogger().info("schilderij2: oud huis op {}, {} schilderijen, {} blokken zonder steun", c.toShortString(), n, los);
     }

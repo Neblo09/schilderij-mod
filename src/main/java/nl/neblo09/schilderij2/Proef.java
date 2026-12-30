@@ -72,6 +72,25 @@ final class Proef {
 
     private static void ziet(double x, double y, double z, double kx, double ky, double kz) { ga(new Vec3(x, y, z), new Vec3(kx, ky, kz)); }
 
+    /** past een speler overal langs deze route (y telt vanaf de vloer)? */
+    private static void route(String naam, ServerLevel w, double... r) {
+        for (int i = 0; i + 5 < r.length; i += 3) {
+            Vec3 a = new Vec3(r[i], r[i + 1], r[i + 2]), b = new Vec3(r[i + 3], r[i + 4], r[i + 5]);
+            for (double f = 0; f <= 1; f += 0.02) {
+                Vec3 v = a.lerp(b, f);
+                var vak = new net.minecraft.world.phys.AABB(v.x - 0.29, v.y + 0.07, v.z - 0.29, v.x + 0.29, v.y + 1.8, v.z + 0.29);
+                for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(vak.minX, vak.minY, vak.minZ), BlockPos.containing(vak.maxX, vak.maxY, vak.maxZ))) {
+                    if (w.getBlockState(q).getCollisionShape(w, q).toAabbs().stream().anyMatch(s -> s.move(q).intersects(vak))) {
+                        log("ROUTE " + naam + " geblokkeerd door " + w.getBlockState(q) + " op " + q.toShortString());
+                        fouten++;
+                        return;
+                    }
+                }
+            }
+        }
+        log("route " + naam + " vrij");
+    }
+
     private static void vlieg(boolean aan) {
         p.getAbilities().flying = aan;
         p.onUpdateAbilities();
@@ -81,6 +100,10 @@ final class Proef {
         doe(() -> {
             log("fase " + Verhaal.fase + " spawn " + Verhaal.spawn + " huis " + OudHuis.begin);
             if (Verhaal.fase != Verhaal.GANG) fouten++;
+            route("gang", Gang.wereld(s), 0.5, 65, 0.5, 0.5, 65, Gang.HIJ - 5);
+            double x = OudHuis.deur.getX() + 0.5, y = OudHuis.deur.getY(), z = OudHuis.deur.getZ() + 0.5;
+            route("huis naar zolder", OudHuis.wereld(s), x, y, z + 1.3, x + 2.5, y, z + 3, x + 2.5, y, z + 7, x + 1.3, y, z + 7, x + 1.3, y + 5, z + 7, x, y + 5, z + 7, x - 3, y + 5, z + 5, x - 4.6, y + 5, z + 5);
+            route("bij Bram", Cel.wereld(s), 0.5, 65, -25.5, 0.5, 65, -5);
         });
         pauze(100);
         doe(() -> { einde(); s.halt(false); });
@@ -125,6 +148,8 @@ final class Proef {
         foto("15_binnen_rechts");
         doe(() -> { BlockPos d = OudHuis.deur; ziet(d.getX() + 4.5, d.getY(), d.getZ() + 6.5, d.getX() + 1.5, d.getY() + 1.6, d.getZ() + 9.5); });
         foto("16_haar_kamer");
+        doe(() -> { BlockPos d = OudHuis.deur; ziet(d.getX() + 4.5, d.getY(), d.getZ() + 7.5, d.getX() + 1, d.getY() + 2, d.getZ() + 7.5); });
+        foto("16b_ladder");
         wacht("donker, hij bij het graf", 1500, () -> !OudHuis.wereld(s).getEntitiesOfClass(Geschilderde.class, p.getBoundingBox().inflate(40)).isEmpty());
         doe(() -> { BlockPos g = OudHuis.graf; vlieg(true); ziet(g.getX() - 1.5, g.getY() + 1, g.getZ() - 7.5, g.getX() + 0.5, g.getY() + 1, g.getZ()); });
         foto("17_graf");
