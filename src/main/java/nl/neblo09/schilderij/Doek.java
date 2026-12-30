@@ -325,7 +325,6 @@ final class Doek {
         // het gezicht in het zuiden: eerst met de mond dicht, later gilt het
         if (t >= 2800 && t < 2800 + 34 * 4 && t % 4 == 0) gezicht(0, (t - 2800) / 4);
         if (t == 2800) Hulpjes.klank(l, new Vec3(0, Y + 18, R), SchilderijMod.GEKRAS.get(), 5F, 0.5F);
-        if (t == 2990) Hulpjes.zin(p, "iemand heeft het zuiden overgeschilderd");
         if (t >= 4700 && t < 4734) gezicht(1, t - 4700);
         if (t == 4734) Hulpjes.klank(l, new Vec3(0, Y + 18, R), SchilderijMod.GIL.get(), 6F, 0.5F);
 
@@ -492,7 +491,6 @@ final class Doek {
         }
         uitgang = new BlockPos(k[0], Y + 1, k[1]);
         Hulpjes.klank(l, p.position(), SchilderijMod.UITGANG.get(), 1.5F, 1F);
-        Hulpjes.zin(p, "ergens is een gouden lijst opengegaan");
         monster = 20 * 15;
     }
 
@@ -501,7 +499,6 @@ final class Doek {
         if (t % 2 == 0) l.sendParticles(ParticleTypes.END_ROD, m.x, m.y + 2.5, m.z, 5, 0.8, 1.6, 0.05, 0.005);
         if (t % 4 == 0) l.sendParticles(p, ParticleTypes.END_ROD, true, true, m.x, m.y + 18, m.z, 8, 0.15, 8, 0.15, 0);
         if (t % 150 == 0) Hulpjes.klank(l, m, SchilderijMod.UITGANG.get(), 4F, 1F);
-        if (t % 1200 == 0) Hulpjes.zin(p, "volg het licht");
         Vec3 d = p.position().subtract(m);
         if (Math.abs(d.x) < 1.6 && Math.abs(d.z) < 0.9 && d.y > -1 && d.y < 5) {
             if (jager != null) jager.discard();

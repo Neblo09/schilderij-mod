@@ -194,17 +194,13 @@ final class Verhaal {
         }
         switch (t) {
             case 60 -> chat(s, "<Bram> yooo je bent er!!");
-            case 130 -> chat(s, "<Bram> ok luister. er LEEFT iets in een van mijn schilderijen");
-            case 230 -> chat(s, "<Bram> nee echt. ik zweer het");
-            case 330 -> chat(s, "<Bram> ik zit nu in de nether want ik durf niet meer thuis te zijn");
-            case 440 -> chat(s, "<Bram> het is het huis met het rode dak. kijk jij ff?");
+            case 150 -> chat(s, "<Bram> er LEEFT iets in een van mijn schilderijen");
+            case 260 -> chat(s, "<Bram> het huis met het rode dak. kijk jij ff?");
             default -> { }
         }
         if (in(0, p.position())) {
             inHuis++;
             if (inHuis == 1) binnen = true;
-            if (inHuis == 90) chat(s, "<Bram> en?? zie je hem");
-            if (inHuis == 260) chat(s, "<Bram> kijk anders bij dat grote op de achterwand");
         }
         if (binnen && inHuis > 80 && buitenAfstand(0, p.position()) > 3) naar(BUITEN);
     }
@@ -232,7 +228,7 @@ final class Verhaal {
             if (!gezien.contains("leeg") && p.distanceTo(g) < 9 && Hulpjes.kijktNaar(p, Lijst.midden(g), 0.9)) {
                 gezien.add("leeg");
                 Hulpjes.klank(l, Lijst.midden(g), SchilderijMod.ADEM.get(), 1.2F, 0.8F);
-                chat(s, "<Bram> LEEG?? hoezo leeg. haal hem weg en hang hem opnieuw op ofzo");
+                chat(s, "<Bram> leeg?? hang hem eens opnieuw op");
             }
             if (t % 900 == 0) Hulpjes.klank(l, k.midden(), SchilderijMod.GEKRAS.get(), 2.5F, 0.8F);
             return;
@@ -253,10 +249,7 @@ final class Verhaal {
 
     private static void weggehaald(MinecraftServer s, ServerLevel l, ServerPlayer p) {
         Painting g = nieuw(l, p);
-        if (g == null) {
-            if (t == 700) Hulpjes.zin(p, "hang het schilderij terug");
-            return;
-        }
+        if (g == null) return;
         g.addTag("s:rent");
         Lijst.verander(g, "ren_" + Lijst.maat(g) + "_0");
         bezig = g;
@@ -279,7 +272,6 @@ final class Verhaal {
         if (f == 0) Hulpjes.klank(l, Lijst.midden(bezig), SchilderijMod.RENNEN.get(), 2F, 1F);
         if (f >= 0 && f < 36 && f % 3 == 0) Lijst.verander(bezig, "ren_" + m + "_" + f / 3);
         if (f == 36) Lijst.verander(bezig, "ren_" + m + "_0");
-        if (f == 60) chat(s, "<Bram> ???? ik hoorde rennen door de call");
         if (f == 110) {
             Lijst.verander(bezig, "leeg_" + m);
             Hulpjes.klank(l, Lijst.midden(bezig), SchilderijMod.SLOK.get(), 1.6F, 0.8F);
@@ -307,10 +299,8 @@ final class Verhaal {
 
     private static void zoeken(MinecraftServer s, ServerLevel l, ServerPlayer p) {
         switch (t) {
-            case 60 -> chat(s, "<Bram> ok hij zit niet meer in dat ene");
-            case 150 -> chat(s, "<Bram> volgens mij zit hij nu OVERAL. check de opslag. en de mijn");
-            case 260 -> chat(s, "<Bram> ik ga ff kijken bij m'n schilderij in de");
-            case 300 -> {
+            case 60 -> chat(s, "<Bram> hij zit nu overal");
+            case 200 -> {
                 geel(s, "Bram left the game");
                 Hulpjes.klank(l, p.position(), SchilderijMod.SLOK.get(), 0.8F, 0.6F);
             }
@@ -318,7 +308,6 @@ final class Verhaal {
         }
         if (t % 2 == 0) for (Painting g : Lijst.rond(l, p.position(), 26)) vreemd(l, p, g);
         if (t % 5 == 0) nieuwInGalerij(s, l, p);
-        if (!gelezen && gezien.size() >= 6 && t % 1200 == 0) Hulpjes.zin(p, "in de opslag hangt er een voor jou");
         if (--spookTimer <= 0) {
             spookTimer = 20 * (28 + p.getRandom().nextInt(25));
             Spook.doe(l, p);
@@ -342,7 +331,6 @@ final class Verhaal {
                 if (kijkt && st[1] > 12 && d < 9 && !gelezen) {
                     gelezen = true;
                     Hulpjes.klank(l, m, SchilderijMod.VIOOL.get(), 1.2F, 0.9F);
-                    Hulpjes.zin(p, "bouw een eigen huis en hang er " + NODIG + " schilderijen in");
                     opslaan(l.getServer());
                 }
             }
@@ -395,18 +383,13 @@ final class Verhaal {
             laatstGeplaatst = t;
             Hulpjes.klank(l, Lijst.midden(g), SchilderijMod.FLUISTER.get(), 1F, 0.8F + 0.05F * galerijRond(l, p.position()).size());
             if (vanHen) {
-                Hulpjes.zin(p, "niet hier. bouw een EIGEN huis voor ons");
+                Hulpjes.klank(l, Lijst.midden(g), SchilderijMod.GEKRAS.get(), 1.2F, 0.7F); // telt niet mee in hun eigen huizen
                 return;
             }
-            int n = galerijRond(l, p.position()).size();
-            Hulpjes.zin(p, n < NODIG ? n + " van " + NODIG : "mooi. blijf binnen.");
         }
         int n = galerijRond(l, p.position()).size();
         if (n < NODIG || t - laatstGeplaatst < 160) return;
-        if (!Hulpjes.dak(l, p.blockPosition())) {
-            if (t % 200 == 0) Hulpjes.zin(p, "ga in de galerij staan. er moet een dak op");
-            return;
-        }
+        if (!Hulpjes.dak(l, p.blockPosition())) return; // pas als je binnen staat
         gelezen = true;
         naar(GALERIJ);
     }
@@ -560,7 +543,6 @@ final class Verhaal {
                 paal++;
             }
         }
-        if (t == 30) Hulpjes.zin(p, "volg ons");
         Plek muur = PLEKKEN.get(doelHuis() == 1 ? "noor" : "thuis");
         double d = p.position().distanceTo(muur.midden());
         if (d < 40 && (hij == null || hij.isRemoved())) {
@@ -589,7 +571,7 @@ final class Verhaal {
             BlockPos q = voor.relative(opzij, i).above(y);
             if (!l.getBlockState(q).isAir() && l.getBlockState(q).canBeReplaced()) l.setBlock(q, Kavel.blok(l, "air"), 3);
         }
-        String soort = nr % 3 == 2 ? "staar_2x2_0" : "wijs_" + (nr % 2);
+        String soort = nr % 3 == 2 ? "staar_2x2_0" : "wijs_" + (1 - nr % 2);
         if (Lijst.hang(l, voor, kijkt, soort, "pad") == null) Lijst.hang(l, voor, kijkt, "staar_1x1_0", "pad");
         l.setBlock(at.above(3), Kavel.blok(l, "redstone_torch"), 3);
         l.setBlock(at.relative(opzij).above(3), Kavel.blok(l, "redstone_torch"), 3);
