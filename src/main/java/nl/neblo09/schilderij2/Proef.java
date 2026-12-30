@@ -102,6 +102,7 @@ final class Proef {
             foto("02_verhaal_" + (n + 1 < 10 ? "0" : "") + (n + 1));
         }
         doe(() -> ziet(0.5, 65, Gang.HIJ - 14, 0.5, 66, Gang.HIJ));
+        doe(() -> { var g = Gang.wereld(s); for (int i = 8; i < 10; i++) log("licht " + g.getBlockState(new BlockPos(1, 69, Gang.z(i))) + " " + g.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, new BlockPos(1, 67, Gang.z(i)))); });
         foto("03_hij_huilt");
         doe(() -> ziet(0.5, 65, Gang.HIJ - 7, 0.5, 66, Gang.HIJ));
         foto("04_hij_dichtbij");
@@ -125,8 +126,9 @@ final class Proef {
         doe(() -> { BlockPos d = OudHuis.deur; ziet(d.getX() + 4.5, d.getY(), d.getZ() + 6.5, d.getX() + 1.5, d.getY() + 1.6, d.getZ() + 9.5); });
         foto("16_haar_kamer");
         wacht("donker, hij bij het graf", 1500, () -> !OudHuis.wereld(s).getEntitiesOfClass(Geschilderde.class, p.getBoundingBox().inflate(40)).isEmpty());
-        doe(() -> { BlockPos g = OudHuis.graf; vlieg(true); ziet(g.getX() - 3.5, g.getY() + 1.5, g.getZ() - 9, g.getX() + 0.5, g.getY() + 1, g.getZ()); });
+        doe(() -> { BlockPos g = OudHuis.graf; vlieg(true); ziet(g.getX() - 1.5, g.getY() + 1, g.getZ() - 7.5, g.getX() + 0.5, g.getY() + 1, g.getZ()); });
         foto("17_graf");
+        wacht("", 200, () -> true);
         doe(() -> { BlockPos z = OudHuis.zolder; vlieg(false); ziet(z.getX() + 7.5, z.getY() - 1, z.getZ() + 0.5, z.getX(), z.getY() + 0.9, z.getZ() + 0.5); });
         pauze(20);
         foto("18_zolder");
@@ -139,6 +141,8 @@ final class Proef {
         foto("21_bram_vast");
         doe(() -> ziet(1.2, 65, -5.4, 0.2, 66, -2));
         foto("22_knop");
+        doe(() -> ziet(-1, 65, -6, 9, 67, 27));
+        foto("22b_hij_kijkt_toe");
         doe(() -> { // net als een speler: op de knop drukken
             var k = Cel.wereld(s).getBlockState(Cel.KNOP);
             ((net.minecraft.world.level.block.ButtonBlock) k.getBlock()).press(k, Cel.wereld(s), Cel.KNOP, p);
@@ -150,7 +154,12 @@ final class Proef {
         pauze(80);
         doe(() -> { var b = l.getEntitiesOfClass(Bram.class, p.getBoundingBox().inflate(20)); log("bram " + b.size()); if (b.size() != 1) fouten++; else kijk(b.get(0).getEyePosition()); });
         foto("30_thuis");
-        doe(() -> { Verhaal.Plek k = Verhaal.PLEKKEN.get("thuis"); if (k != null) ga(Vec3.atBottomCenterOf(k.pos().relative(k.kijkt(), 4)).add(0.6, -1.4, 0), k.midden()); });
+        doe(() -> {
+            for (var g : l.getEntitiesOfClass(net.minecraft.world.entity.decoration.painting.Painting.class, p.getBoundingBox().inflate(60))) {
+                if (!Lijst.naam(g).startsWith("minecraft") && !Lijst.naam(g).matches("samen|bram_0|thuis") && !Lijst.naam(g).contains(":")) log("raar schilderij " + Lijst.naam(g));
+                if (Lijst.tag(g).equals("samen")) ga(Lijst.midden(g).add(Vec3.atLowerCornerOf(g.getDirection().getUnitVec3i()).scale(5)).add(0.8, -2, 0), Lijst.midden(g));
+            }
+        });
         foto("31_normaal");
         wacht("klaar", 300, () -> Verhaal.fase == Verhaal.KLAAR);
     }

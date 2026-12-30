@@ -199,8 +199,9 @@ final class Verhaal {
     private static void thuis(MinecraftServer s, ServerPlayer p) {
         ServerLevel l = s.overworld();
         if (t == 5) {
-            BlockPos b = Hulpjes.rond(p, 20, 3);
-            Vec3 at = Vec3.atBottomCenterOf(b == null ? thuis : b);
+            l.getChunk(p.blockPosition());
+            BlockPos b = Hulpjes.rond(p, 20, 4);
+            Vec3 at = Vec3.atBottomCenterOf(b == null ? thuis.relative(Direction.SOUTH, 3) : b);
             Bram.maak(l, at, Hulpjes.hoek(at, p.position()), false);
             Cel.wereld(s).getEntitiesOfClass(Bram.class, new net.minecraft.world.phys.AABB(-5, 0, -5, 5, 100, 5)).forEach(net.minecraft.world.entity.Entity::discard);
         }

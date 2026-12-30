@@ -60,6 +60,15 @@ final class Hulpjes {
                 && l.getBlockState(b.above()).getCollisionShape(l, b.above()).isEmpty();
     }
 
+    /** Rekent het licht opnieuw uit; na grootschalig bouwen klopt dat anders niet. */
+    static void licht(ServerLevel l, int x1, int z1, int x2, int z2) {
+        var motor = l.getChunkSource().getLightEngine();
+        for (int x = x1 >> 4; x <= x2 >> 4; x++) for (int z = z1 >> 4; z <= z2 >> 4; z++) {
+            var c = l.getChunk(x, z);
+            motor.initializeLight(c, true).thenCompose(k -> motor.lightChunk(k, false));
+        }
+    }
+
     static BlockPos plek(ServerLevel l, double x, double y, double z) {
         BlockPos b = BlockPos.containing(x, y, z);
         if (l.getChunkSource().getChunkNow(b.getX() >> 4, b.getZ() >> 4) == null) return null;

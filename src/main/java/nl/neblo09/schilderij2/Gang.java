@@ -58,7 +58,7 @@ final class Gang {
         for (int z = -2; z < EIND - 7; z++) for (int x = -1; x <= 1; x++) if (r.nextInt(400) > z * 2) zet(l, x, 1, z, z > 60 && r.nextInt(5) == 0 ? "black_carpet" : "red_carpet");
         for (int i = 0; i < 10; i++) {
             zet(l, 2, 1, z(i), "dark_oak_wall_sign[facing=west]");
-            Kavel.schrijf(l, new BlockPos(2, Y + 1, z(i)), BIJSCHRIFT[i]);
+            Kavel.schrijfWit(l, new BlockPos(2, Y + 1, z(i)), BIJSCHRIFT[i]);
             Lijst.hang(l, new BlockPos(2, Y + 3, z(i)), Direction.WEST, "verhaal_" + (i + 1), "verhaal" + i);
         }
         zet(l, 0, 5, 0, "lantern[hanging=true]");
@@ -79,17 +79,15 @@ final class Gang {
 
     static void tick(ServerLevel l, ServerPlayer p, int t) {
         double z = p.getZ();
+        if (t == 2) Hulpjes.licht(l, -16, -16, 15, EIND + 4);
+        if (t < 12) return;
         if (t % 360 == 5) l.playSound(null, p.blockPosition(), SchilderijMod.WERELD.get(), SoundSource.AMBIENT, 0.55F, 1F);
         if (p.getY() < Y - 5) p.teleportTo(l, BEGIN.x, BEGIN.y, BEGIN.z, Set.of(), 0F, 0F, true);
         for (int i = 0; i < 10; i++) {
             int zi = z(i);
             if (!aan[i] && z > zi - 8) { // het licht gaat pas aan als je er bijna bent
                 aan[i] = true;
-                zet(l, 1, 5, zi, i < 5 ? "lantern[hanging=true]" : i < 8 ? "soul_lantern[hanging=true]" : "redstone_torch");
-                if (i >= 8) {
-                    zet(l, 1, 5, zi, "air");
-                    zet(l, 1, 5, zi, "soul_lantern[hanging=true]");
-                }
+                zet(l, 1, 5, zi, i < 5 ? "lantern[hanging=true]" : "soul_lantern[hanging=true]");
                 Hulpjes.klank(l, new Vec3(1.5, Y + 5, zi + 0.5), SoundEvents.LANTERN_PLACE, 1F, 0.7F);
                 if (i == 4) Hulpjes.klank(l, new Vec3(1.5, Y + 3, zi), SchilderijMod.DOOSJE.get(), 1F, 0.9F);
                 if (i == 6) Hulpjes.klank(l, new Vec3(1.5, Y + 3, zi), SchilderijMod.FLUISTER.get(), 1.2F, 0.8F);

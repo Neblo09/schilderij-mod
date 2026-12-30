@@ -131,7 +131,7 @@ final class Basis {
         graven();
         paden();
         rommel();
-        String[][] gewoon = {{"tekst", "minecraft:donkey_kong"}, {"deur", "minecraft:backyard"}, {"groep", "thuis"}, {"hand", "minecraft:earth"}, {"basis", "minecraft:donkey_kong"},
+        String[][] gewoon = {{"tekst", "minecraft:donkey_kong"}, {"deur", "minecraft:backyard"}, {"groep", "minecraft:earth"}, {"hand", "minecraft:wind"}, {"basis", "minecraft:donkey_kong"},
                 {"dichtbij", "minecraft:owlemons"}, {"bos", "minecraft:lowmist"}, {"jij", "minecraft:sunflowers"}, {"ogen", "minecraft:humble"}};
         for (String[] g : gewoon) {
             Verhaal.Plek p = Verhaal.PLEKKEN.get(g[0]);
@@ -178,7 +178,7 @@ final class Basis {
         k.vul(2, 5, 5, 12, 5, 7, "spruce_planks").kist(3, 6, 6, "east", "white_wool 12", "painting 2", "flower_pot 3", "paper 1 'niet naar kijken'");
         // schilderijen: het grote op de achterwand is HET schilderij
         plek("thuis", k, 7, 3, 10, Direction.NORTH);
-        hang(k, 7, 3, 10, Direction.NORTH, "thuis", "thuis");
+        hang(k, 7, 3, 10, Direction.NORTH, "samen", "samen");
         plek("bram", k, 2, 3, 7, Direction.EAST);
         hang(k, 2, 3, 7, Direction.EAST, "bram_0", "bram");
         hang(k, 12, 3, 7, Direction.WEST, "minecraft:match", "gewoon");

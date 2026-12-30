@@ -256,6 +256,12 @@ final class Kavel {
         schrijf(level, at, tekst);
     }
 
+    /** lichte, leesbare letters voor op donker hout */
+    static void schrijfWit(ServerLevel level, BlockPos at, String tekst) {
+        schrijf(level, at, tekst);
+        if (level.getBlockEntity(at) instanceof SignBlockEntity s) s.updateText(t -> t.setColor(net.minecraft.world.item.DyeColor.WHITE).setHasGlowingText(true), true);
+    }
+
     static void schrijf(ServerLevel level, BlockPos at, String tekst) {
         String[] r = tekst.split("\\|", -1);
         int start = r.length <= 2 ? 1 : 0;

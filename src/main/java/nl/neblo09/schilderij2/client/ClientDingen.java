@@ -149,6 +149,7 @@ public final class ClientDingen {
         public void extractRenderState(Geschilderde e, Staat s, float deel) {
             super.extractRenderState(e, s, deel);
             s.houding = e.houding();
+            if (s.houding == Geschilderde.HUILT) s.bodyRot = e.getYRot();
         }
 
         @Override

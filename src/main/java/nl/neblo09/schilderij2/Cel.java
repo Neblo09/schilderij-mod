@@ -78,7 +78,7 @@ final class Cel {
         if (klik == 0) {
             BlockState s = l.getBlockState(KNOP);
             if (d < 13 && (hij == null || hij.isRemoved())) { // hij kijkt toe, van heel ver
-                hij = Geschilderde.maak(l, new Vec3(7.5, Y + 1, 30.5), Geschilderde.STIL);
+                hij = Geschilderde.maak(l, new Vec3(11.5, Y + 1, 27.5), Geschilderde.STIL);
                 if (hij != null) hij.leeft = 20 * 3600;
                 Hulpjes.klank(l, new Vec3(3, Y + 2, 16), SchilderijMod.ADEM.get(), 1.8F, 0.8F);
             }
