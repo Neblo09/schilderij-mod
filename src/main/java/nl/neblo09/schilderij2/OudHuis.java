@@ -76,7 +76,7 @@ final class OudHuis {
         for (int y = 1; y <= 5; y++) k.b(9, y, 10, "ladder[facing=north]");
         // zolder: zijn atelier
         k.b(12, 6, 6, "oak_fence").b(12, 7, 6, "oak_trapdoor[half=bottom]").b(13, 6, 4, "barrel[facing=up]").b(13, 6, 5, "barrel[facing=south]").b(12, 6, 3, "cauldron").b(11, 6, 3, "black_concrete_powder").b(6, 6, 3, "candle[candles=3,lit=true]").b(6, 6, 9, "candle[candles=2,lit=true]").b(3, 6, 4, "candle[candles=4,lit=true]").b(3, 6, 8, "candle[candles=4,lit=true]");
-        k.b(12, 6, 9, "cobweb").b(10, 6, 2, "cobweb").b(6, 9, 6, "lantern[hanging=true]").vul(4, 6, 5, 7, 6, 7, "red_carpet|red_carpet|black_carpet");
+        k.b(12, 6, 9, "cobweb").b(10, 6, 2, "cobweb").b(6, 8, 6, "lantern[hanging=true]").vul(4, 6, 5, 7, 6, 7, "red_carpet|red_carpet|black_carpet");
         // tuin
         tuin(l, c);
         int los = Kavel.aansluiten(l);
@@ -160,7 +160,7 @@ final class OudHuis {
         for (int i = 0; i < 260; i++) op(l, c.getX() + r.nextInt(61) - 30, c.getZ() + r.nextInt(66) - 42, bloem[r.nextInt(bloem.length)]);
         // graf zonder lichaam
         Kavel g = new Kavel(l, c.getX() + 13, c.getZ() - 6, 5, 5, Rotation.NONE).vlak(3);
-        g.b(2, 1, 3, "mossy_cobblestone").b(2, 2, 3, "mossy_stone_brick_slab").bord(2, 1, 2, "oak_wall_sign[facing=north]", "voor haar|(leeg)").b(1, 1, 2, "dandelion").b(3, 1, 2, "dandelion").b(2, 0, 1, "coarse_dirt").b(2, 0, 2, "coarse_dirt");
+        g.b(2, 1, 3, "mossy_cobblestone").b(2, 2, 3, "mossy_stone_brick_slab").bord(2, 1, 2, "oak_wall_sign[facing=north]", "voor haar|(leeg)").b(1, 1, 2, "dandelion").b(3, 1, 2, "dandelion").b(4, 1, 2, "lantern").b(2, 0, 1, "coarse_dirt").b(2, 0, 2, "coarse_dirt");
         graf = g.pos(2, 1, 0);
         // schommel aan de boom
         Kavel s = new Kavel(l, c.getX() - 22, c.getZ() - 9, 9, 7, Rotation.NONE).vlak(4);
@@ -168,7 +168,7 @@ final class OudHuis {
         s.vul(2, 1, 3, 2, 6, 3, "oak_log").vul(3, 4, 3, 7, 4, 3, "oak_log[axis=x]").vul(5, 2, 3, 5, 3, 3, "iron_chain[axis=y]").vul(7, 2, 3, 7, 3, 3, "iron_chain[axis=y]").b(5, 1, 3, "oak_slab[type=top]").b(6, 1, 3, "oak_slab[type=top]").b(7, 1, 3, "oak_slab[type=top]");
         // zijn ezel, nog steeds buiten
         Kavel e = new Kavel(l, c.getX() - 13, c.getZ() - 16, 5, 4, Rotation.NONE).vlak(3);
-        e.vul(1, 1, 2, 4, 3, 2, "spruce_planks").b(1, 1, 1, "air");
+        e.vul(0, 1, 2, 4, 3, 2, "spruce_planks").b(1, 1, 1, "air");
         Verhaal.OPHANGEN.add(new String[] {"thuis", "gewoon", "north", e.pos(2, 2, 1).getX() + "", e.pos(2, 2, 1).getY() + "", e.pos(2, 2, 1).getZ() + ""});
         Kavel w = new Kavel(l, c.getX() + 12, c.getZ() - 18, 9, 7, Rotation.NONE).vlak(3);
         w.muren(0, 1, 0, 8, 1, 6, "oak_fence").b(4, 1, 0, "oak_fence_gate[facing=north]").b(1, 1, 1, "hay_block").dier(4, 1, 3, EntityType.SHEEP, 3);
@@ -184,7 +184,7 @@ final class OudHuis {
 
     static void tick(ServerLevel l, ServerPlayer p, int t) {
         RandomSource r = p.getRandom();
-        if (t == 2) Hulpjes.licht(l, huis[0], huis[2], huis[3], huis[5]);
+        if (t == 2) Hulpjes.licht(l, huis[0], graf.getZ() - 8, graf.getX() + 10, huis[5]);
         if (t % 20 == 0) for (Monster m : l.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(90, 100, 90))) m.discard();
         boolean er = in(p.position());
         if (er) binnen++;

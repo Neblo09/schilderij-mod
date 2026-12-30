@@ -63,6 +63,7 @@ final class Gang {
         }
         zet(l, 0, 5, 0, "lantern[hanging=true]");
         zet(l, 0, 5, HIJ + 1, "soul_lantern[hanging=true]");
+        zet(l, 0, 4, HIJ - 1, "light[level=13]");
     }
 
     private static void zet(ServerLevel l, int x, int y, int z, String s) { l.setBlock(new BlockPos(x, Y + y, z), Kavel.blok(l, s), Kavel.STIL); }
@@ -88,6 +89,7 @@ final class Gang {
             if (!aan[i] && z > zi - 8) { // het licht gaat pas aan als je er bijna bent
                 aan[i] = true;
                 zet(l, 1, 5, zi, i < 5 ? "lantern[hanging=true]" : "soul_lantern[hanging=true]");
+                zet(l, 1, 4, zi, "light[level=" + (i < 5 ? 15 : 14) + "]");
                 Hulpjes.klank(l, new Vec3(1.5, Y + 5, zi + 0.5), SoundEvents.LANTERN_PLACE, 1F, 0.7F);
                 if (i == 4) Hulpjes.klank(l, new Vec3(1.5, Y + 3, zi), SchilderijMod.DOOSJE.get(), 1F, 0.9F);
                 if (i == 6) Hulpjes.klank(l, new Vec3(1.5, Y + 3, zi), SchilderijMod.FLUISTER.get(), 1.2F, 0.8F);
@@ -96,6 +98,7 @@ final class Gang {
             if (!voorbij[i] && z > zi + 14) { // en achter je wordt alles zwart
                 voorbij[i] = true;
                 zet(l, 1, 5, zi, "air");
+                zet(l, 1, 4, zi, "air");
                 Painting g = Lijst.zoek(l, new Vec3(2, Y + 3, zi), 4, "verhaal" + i);
                 if (g != null) Lijst.verander(g, "zwart_4x3");
                 Hulpjes.klank(l, new Vec3(1.5, Y + 3, zi), SoundEvents.CANDLE_EXTINGUISH, 1.6F, 0.6F);
@@ -119,7 +122,7 @@ final class Gang {
         slot++;
         Hulpjes.effect(p, MobEffects.SLOWNESS, 10, 5);
         if (z > HIJ - 2.5) p.teleportTo(p.getX(), p.getY(), HIJ - 3);
-        if (slot == 12) for (int i = 0; i < 10; i++) zet(l, 1, 5, z(i), "air");
+        if (slot == 12) for (int i = 0; i < 10; i++) for (int y = 4; y <= 5; y++) zet(l, 1, y, z(i), "air");
         if (slot == 14) Hulpjes.klank(l, p.position(), SoundEvents.CANDLE_EXTINGUISH, 2F, 0.5F);
         if (hij == null || hij.isRemoved()) slot = Math.max(slot, 100);
         else if (slot == 55) {

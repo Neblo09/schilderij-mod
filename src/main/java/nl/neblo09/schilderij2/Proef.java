@@ -156,7 +156,6 @@ final class Proef {
         foto("30_thuis");
         doe(() -> {
             for (var g : l.getEntitiesOfClass(net.minecraft.world.entity.decoration.painting.Painting.class, p.getBoundingBox().inflate(60))) {
-                if (!Lijst.naam(g).startsWith("minecraft") && !Lijst.naam(g).matches("samen|bram_0|thuis") && !Lijst.naam(g).contains(":")) log("raar schilderij " + Lijst.naam(g));
                 if (Lijst.tag(g).equals("samen")) ga(Lijst.midden(g).add(Vec3.atLowerCornerOf(g.getDirection().getUnitVec3i()).scale(5)).add(0.8, -2, 0), Lijst.midden(g));
             }
         });
