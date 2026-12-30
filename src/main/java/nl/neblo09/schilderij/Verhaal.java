@@ -129,6 +129,7 @@ final class Verhaal {
     }
 
     static void naar(int f) {
+        LogUtils.getLogger().info("schilderij: {} na {} ticks -> {}", NAMEN[fase], t, NAMEN[f]);
         fase = f;
         t = 0;
     }
@@ -508,7 +509,8 @@ final class Verhaal {
     }
 
     private static void terug(ServerLevel l, ServerPlayer p) {
-        if (t == 5 || t % 40 == 0) allesZwart(l, p.position());
+        if (t < 60 ? t % 5 == 0 : t % 40 == 0) allesZwart(l, p.position());
+        if (Proef.AAN && t % 40 == 1) LogUtils.getLogger().info("schilderij: terug t={} ver={} dak={} galerij={}", t, p.position().distanceTo(galerij), Hulpjes.dak(l, p.blockPosition()), galerij);
         if (t == 40) Hulpjes.klank(l, p.position(), SchilderijMod.ADEM.get(), 1F, 0.7F);
         double ver = p.position().distanceTo(galerij);
         if (t > 40 && (ver > 4 && !Hulpjes.dak(l, p.blockPosition()) || ver > 14)) {

@@ -245,7 +245,7 @@ final class Basis {
         k.dubbel(4, 1, 10, Direction.NORTH, "painting 16 'van bram. blijf af'", "white_wool 48", "stick 64", "oak_planks 64", "oak_planks 64", "oak_log 48", "torch 32", "oak_door 3", "glass 24", "cooked_beef 16");
         k.bord(4, 2, 10, "oak_wall_sign[facing=north]", "SCHILDERIJEN|(niet meer|ophangen!!)");
         plek("tekst", k, 8, 3, 10, Direction.NORTH);
-        plek("deur", k, 0, 3, 6, Direction.WEST);
+        plek("deur", k, 16, 3, 6, Direction.EAST);
     }
 
     private void smelterij() {
@@ -314,7 +314,7 @@ final class Basis {
         k.hoeken(1, 1, 1, 11, 8, 11, "cobblestone");
         // opvang: golems vallen in het midden naar beneden op de lava
         k.vul(1, 8, 1, 11, 8, 11, "smooth_stone").muren(1, 9, 1, 11, 10, 11, "glass").vul(5, 8, 5, 7, 8, 7, "air");
-        k.muren(4, 2, 4, 8, 7, 8, "glass").hoeken(4, 1, 4, 8, 7, 8, "stone_bricks").vul(5, 1, 5, 7, 1, 7, "hopper[facing=north]").vul(5, 4, 5, 7, 4, 7, "lava").vul(5, 3, 5, 7, 3, 7, "oak_sign");
+        k.muren(4, 2, 4, 8, 7, 8, "glass").hoeken(4, 1, 4, 8, 7, 8, "stone_bricks").vul(5, 1, 5, 7, 1, 7, "hopper[facing=north]").vul(5, 4, 5, 7, 4, 7, "lava").vul(5, 3, 5, 7, 3, 7, "iron_trapdoor[half=top,facing=north]");
         k.kist(6, 1, 4, "north", "iron_ingot 64", "iron_ingot 64", "iron_ingot 19", "poppy 27").b(5, 1, 4, "stone_bricks").b(7, 1, 4, "stone_bricks").vul(4, 1, 5, 4, 1, 7, "stone_bricks").vul(8, 1, 5, 8, 1, 7, "stone_bricks").vul(5, 1, 8, 7, 1, 8, "stone_bricks");
         // villagers boven, met een zombie die ze bang houdt
         k.vul(2, 11, 2, 10, 11, 4, "smooth_stone").muren(2, 12, 2, 10, 13, 4, "glass").vul(2, 14, 2, 10, 14, 4, "smooth_stone_slab");

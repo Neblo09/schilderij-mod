@@ -77,7 +77,10 @@ final class Hulpjes {
     }
 
     static boolean dak(ServerLevel l, BlockPos b) {
-        for (int i = 2; i < 12; i++) if (l.getBlockState(b.above(i)).isCollisionShapeFullBlock(l, b.above(i)) || !l.getBlockState(b.above(i)).getCollisionShape(l, b.above(i)).isEmpty()) return true;
+        for (int i = 2; i < 12; i++) {
+            var s = l.getBlockState(b.above(i)); // een boom is geen dak
+            if (!s.is(net.minecraft.tags.BlockTags.LEAVES) && !s.is(net.minecraft.tags.BlockTags.LOGS) && !s.getCollisionShape(l, b.above(i)).isEmpty()) return true;
+        }
         return false;
     }
 }
