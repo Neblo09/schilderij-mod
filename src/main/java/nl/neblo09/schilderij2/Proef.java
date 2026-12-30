@@ -102,7 +102,7 @@ final class Proef {
             if (Verhaal.fase != Verhaal.GANG) fouten++;
             route("gang", Gang.wereld(s), 0.5, 65, 0.5, 0.5, 65, Gang.HIJ - 5);
             double x = OudHuis.deur.getX() + 0.5, y = OudHuis.deur.getY(), z = OudHuis.deur.getZ() + 0.5;
-            route("huis naar zolder", OudHuis.wereld(s), x, y, z + 1.3, x + 2.5, y, z + 3, x + 2.5, y, z + 7, x + 1.3, y, z + 7, x + 1.3, y + 5, z + 7, x, y + 5, z + 7, x - 3, y + 5, z + 5, x - 4.6, y + 5, z + 5);
+            route("huis naar zolder", OudHuis.wereld(s), x, y, z + 1.3, x + 2.5, y, z + 3, x + 2.5, y, z + 7, x + 1.1, y, z + 7, x + 1.1, y + 5, z + 7, x, y + 5, z + 7, x - 3, y + 5, z + 5, x - 4.6, y + 5, z + 5);
             route("bij Bram", Cel.wereld(s), 0.5, 65, -25.5, 0.5, 65, -5);
         });
         pauze(100);
