@@ -16,13 +16,18 @@ jobs:
       - name: Bouwen
         run: |
           mkdir -p /tmp/out
-          ./gradlew build --no-configuration-cache > /tmp/out/build.log 2>&1 && cp build/libs/*.jar /tmp/out/ || touch /tmp/out/FAILED
+          for i in 1 2 3 4 5; do
+            ./gradlew build --no-configuration-cache > /tmp/out/build.log 2>&1 && break
+            grep -q 'error:' /tmp/out/build.log && break
+            sleep 20
+          done
+          grep -q 'BUILD SUCCESSFUL' /tmp/out/build.log && cp build/libs/*.jar /tmp/out/ || touch /tmp/out/FAILED
       - name: Basis bouwen op een echte Forge-server
         run: |
           test -f /tmp/out/FAILED && exit 0
           V=1.21.11-61.2.6
           mkdir -p /tmp/srv/mods && cd /tmp/srv
-          curl -sSfLO https://maven.minecraftforge.net/net/minecraftforge/forge/$V/forge-$V-installer.jar
+          curl -sSfLO --retry 6 --retry-all-errors https://maven.minecraftforge.net/net/minecraftforge/forge/$V/forge-$V-installer.jar
           java -jar forge-$V-installer.jar --installServer > install.log 2>&1
           cp /tmp/out/*.jar mods/ && echo eula=true > eula.txt
           printf 'online-mode=false\npause-when-empty-seconds=-1\nlevel-seed=%s\nmax-tick-time=-1\nspawn-protection=0\n' "$(cat $GITHUB_WORKSPACE/tools/seed.txt)" > server.properties
@@ -45,13 +50,18 @@ jobs:
       - name: Bouwen
         run: |
           mkdir -p /tmp/out
-          ./gradlew build --no-configuration-cache > /tmp/out/build.log 2>&1 && cp build/libs/*.jar /tmp/out/ || touch /tmp/out/FAILED
+          for i in 1 2 3 4 5; do
+            ./gradlew build --no-configuration-cache > /tmp/out/build.log 2>&1 && break
+            grep -q 'error:' /tmp/out/build.log && break
+            sleep 20
+          done
+          grep -q 'BUILD SUCCESSFUL' /tmp/out/build.log && cp build/libs/*.jar /tmp/out/ || touch /tmp/out/FAILED
       - name: Wereld maken
         run: |
           test -f /tmp/out/FAILED && exit 0
           V=1.21.11-61.2.6
           mkdir -p /tmp/srv/mods && cd /tmp/srv
-          curl -sSfLO https://maven.minecraftforge.net/net/minecraftforge/forge/$V/forge-$V-installer.jar
+          curl -sSfLO --retry 6 --retry-all-errors https://maven.minecraftforge.net/net/minecraftforge/forge/$V/forge-$V-installer.jar
           java -jar forge-$V-installer.jar --installServer > install.log 2>&1
           cp /tmp/out/*.jar mods/ && echo eula=true > eula.txt
           printf 'online-mode=false\npause-when-empty-seconds=-1\nlevel-seed=%s\nmax-tick-time=-1\nspawn-protection=0\n' "$(cat $GITHUB_WORKSPACE/tools/seed.txt)" > server.properties
